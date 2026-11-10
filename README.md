@@ -1,2 +1,2 @@
-# PHYS435-F
+# MATH435-F
 Codebase for my PHYS435 Final Course.
