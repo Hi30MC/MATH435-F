@@ -11,11 +11,11 @@ pub fn get_norm_matrix(path: &str) -> Result<DMatrix<f32>, Box<dyn std::error::E
         // normalise to rowsum = 1
         .map(|x| -> Result<Vec<f32>, Box<dyn std::error::Error>> {
             let r = x?;
-            let m: f32 = r.iter().sum::<f32>().sqrt();
-            // println!("{:?}", m);
+            let m: f32 = r.iter().sum::<f32>();
             if m == 0. {
                 return Err("get_matrix: Zero Row".into());
             }
+            println!("{:?}", m);
             Ok(r.iter().map(|t| t / m).collect())
         })
         .collect::<Result<Vec<Vec<f32>>, _>>()?;
