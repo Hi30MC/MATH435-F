@@ -1,0 +1,10 @@
+[package]
+name = "prog_mc"
+version = "0.1.0"
+description = "Chord progression markov chain simulator"
+edition = "2024"
+
+[dependencies]
+rand = { version = "0.9", features = ["std", "alloc"] }
+nalgebra = "0.35.0"
+csv = "1.3"
