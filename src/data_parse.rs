@@ -15,7 +15,7 @@ pub fn get_norm_matrix(path: &str) -> Result<DMatrix<f32>, Box<dyn std::error::E
             if m == 0. {
                 return Err("get_matrix: Zero Row".into());
             }
-            println!("{:?}", m);
+            // println!("{:?}", m);
             Ok(r.iter().map(|t| t / m).collect())
         })
         .collect::<Result<Vec<Vec<f32>>, _>>()?;
@@ -26,10 +26,20 @@ pub fn get_norm_matrix(path: &str) -> Result<DMatrix<f32>, Box<dyn std::error::E
     Ok(DMatrix::from_fn(r, c, |r, c| mat[r][c]))
 }
 
-pub fn cumsum_rows(m: &mut DMatrix<f32>) {
+pub fn cumsum_rows_mut(m: &mut DMatrix<f32>) {
     m.row_iter_mut().for_each(|mut r| {
         for i in 1..r.len() {
             r[i] += r[i - 1];
         }
     });
+}
+
+pub fn cumsum_rows(m: &DMatrix<f32>) -> DMatrix<f32> {
+    let mut r = m.clone();
+    for mut row in r.row_iter_mut() {
+        for i in 1..row.len() {
+            row[i] += row[i - 1];
+        }
+    }
+    r
 }
