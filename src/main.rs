@@ -8,5 +8,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("{:?}", cs::get_frequencies(cs::gen_sequence(&mat, 1000)));
 
+    println!("{:?}", cs::gen_sequence(&mat, 1000));
+
     Ok(())
 }
